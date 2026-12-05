@@ -1,0 +1,29 @@
+{
+  "name": "v01-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "dev": "npm run build && node --watch --env-file=.env dist/index.js",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "sim": "node --env-file-if-exists=.env tools/simulator.mjs",
+    "hash": "node tools/hash.mjs",
+    "smoke": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "24.19.4",
+    "@types/ws": "8.18.2",
+    "typescript": "5.9.3"
+  }
+}

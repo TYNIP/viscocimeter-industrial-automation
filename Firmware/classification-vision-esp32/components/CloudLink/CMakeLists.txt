@@ -1,0 +1,15 @@
+idf_component_register(SRCS "CloudLink.cpp" "CloudProtocol.cpp" INCLUDE_DIRS "include"
+    PRIV_REQUIRES Camera espressif__cjson tcp_transport esp-tls esp_netif
+                  esp_timer esp_hw_support lwip mbedtls freertos)
+set(secret "${PROJECT_DIR}/.pio/private/device-token")
+if(NOT EXISTS "${secret}")
+    message(FATAL_ERROR "Provision the Camera credential with components/CloudLink/provision.ps1 before building")
+endif()
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${secret}")
+file(READ "${secret}" device_token)
+string(LENGTH "${device_token}" token_length)
+if(token_length LESS 43 OR token_length GREATER 128 OR NOT device_token MATCHES "^[A-Za-z0-9_-]+$")
+    message(FATAL_ERROR "Invalid Camera credential format")
+endif()
+configure_file(CloudCredential.h.in "${CMAKE_CURRENT_BINARY_DIR}/CloudCredential.h" @ONLY)
+target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")

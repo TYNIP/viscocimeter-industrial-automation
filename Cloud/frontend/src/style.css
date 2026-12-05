@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+  font:
+    16px / 1.45 system-ui,
+    sans-serif;
+  color: #f4f6f8;
+  background: #101317;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.login {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+form {
+  width: min(100%, 19rem);
+  display: grid;
+  gap: 1rem;
+}
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+input,
+button {
+  font: inherit;
+  border: 1px solid #63707c;
+  border-radius: 0.4rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+}
+input {
+  background: #191e23;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  color: #13201b;
+  background: #abdfc4;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.65;
+}
+:focus-visible {
+  outline: 3px solid #9ac8ff;
+  outline-offset: 3px;
+}
+[role="alert"] {
+  color: #ffbaba;
+  margin: 0;
+}
+.monitor {
+  height: 100dvh;
+  padding: 0.65rem;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.5rem;
+  background: #080a0c;
+}
+.monitor button {
+  justify-self: end;
+  color: #eee;
+  background: #191e23;
+}
+.video {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.video img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
